@@ -1,20 +1,258 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BobiForge</title>
+<title data-en="BobiForge apps" data-pl="Aplikacje BobiForge">BobiForge apps</title>
+<meta name="description" data-attr="content"
+      data-en="Pomodoro Timer, PlanIt and Alchemy Lab: free Android apps by BobiForge on Google Play."
+      data-pl="Pomodoro Timer, PlanIt i Alchemy Lab: darmowe aplikacje na Androida od BobiForge w Google Play."
+      content="Pomodoro Timer, PlanIt and Alchemy Lab: free Android apps by BobiForge on Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BobiForge">
+<meta property="og:title" content="BobiForge apps">
+<meta property="og:description" content="Pomodoro Timer, PlanIt and Alchemy Lab: free Android apps on Google Play.">
+<meta property="og:image" content="https://robsterpnl.github.io/img/og.jpg">
+<meta name="theme-color" content="#0a2f66">
+<link rel="icon" type="image/png" href="img/bobiforge-128.png">
+<link rel="apple-touch-icon" href="icons/pomodoro.png">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2433; background: #fff; }
-  a { color: #2a5bd7; }
+  :root {
+    color-scheme: light dark;
+    --page: #f1f4f9; --text: #1b2433; --muted: #566074; --focus: #ffd54f;
+    --hero-1: #031a3f; --hero-2: #0b3d7d;
+    --shadow: 0 12px 32px rgba(16, 32, 64, .18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #0a101c; --text: #eef2fa; --muted: #a9b3c6; --shadow: 0 12px 32px rgba(0, 0, 0, .55); }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--text); min-height: 100vh;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; text-align: center;
+          padding: 34px 20px 20px; border-radius: 0 0 28px 28px;
+          background: radial-gradient(ellipse at 50% 38%, #12559f 0%, rgba(18, 85, 159, 0) 62%), linear-gradient(170deg, var(--hero-2), var(--hero-1)); }
+  .hero::before, .hero::after { content: ""; position: absolute; top: -6%; bottom: -6%; width: auto; aspect-ratio: 460 / 760; z-index: -1; opacity: .95;
+          background: url(img/gear.webp) center / 100% 100% no-repeat;
+          -webkit-mask-image: linear-gradient(to right, #000 50%, transparent); mask-image: linear-gradient(to right, #000 50%, transparent); }
+  .hero::before { left: -6%; }
+  .hero::after { right: -6%; transform: scaleX(-1); }
+  @media (min-width: 960px) { .hero { padding: 24px 20px 22px; } .badge { width: 60px; } }
+  .badge { display: block; width: 68px; height: auto; margin: 0 auto 8px; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .5)); }
+  .hero h1 { margin: 0; font-size: 1.75rem; line-height: 1.1; letter-spacing: .02em; font-weight: 800; }
+  .tagline { margin: 6px auto 0; max-width: 28em; font-size: 1rem; color: #dce8ff; }
+  .tagline strong { color: #ffd9a0; font-weight: 700; }
+  .hint { margin: 2px 0 0; font-size: .88rem; color: #bcd0f2; }
+
+  .lang { position: absolute; top: 14px; right: 14px; display: inline-flex; padding: 3px; border-radius: 999px;
+          background: rgba(3, 20, 48, .55); border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(4px); }
+  .lang a { min-width: 46px; padding: 7px 12px; text-align: center; border-radius: 999px; font-size: .85rem; font-weight: 700;
+            letter-spacing: .06em; text-decoration: none; color: #fff; }
+  .lang a[aria-current="true"] { background: #fff; color: #0a2f66; }
+  .lang a:focus-visible { outline-offset: 1px; }
+
+  /* ---------- cards ---------- */
+  main { max-width: 1120px; margin: 0 auto; padding: 0 16px 8px; }
+  .apps { display: grid; gap: 22px; max-width: 520px; margin: 20px auto 0; padding: 0; list-style: none; }
+  @media (min-width: 960px) { .apps { grid-template-columns: repeat(3, 1fr); max-width: none; margin-top: 22px; gap: 24px; } }
+
+  .app { --c1: #4a2f8f; --c2: #6a4bb8; --ink: #3a2377;
+         position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; color: #fff;
+         border-radius: 26px; padding: 20px; box-shadow: var(--shadow);
+         background: linear-gradient(165deg, var(--c1), var(--c2)); }
+  .app::before { content: ""; position: absolute; z-index: -1; right: -46px; top: -34px; width: 210px; height: 210px; opacity: .13;
+         transform: rotate(14deg); border-radius: 44px; background: var(--icon) center / cover no-repeat; }
+  .app.pomodoro { --icon: url(icons/pomodoro.png); }
+  .app.planit { --c1: #0b3d91; --c2: #1565c0; --ink: #0b3a85; --icon: url(icons/planit.png); }
+  .app.alchemy { --c1: #0a5c96; --c2: #116fb0; --ink: #0a4f80; --icon: url(icons/alchemy-lab.png);
+         background: radial-gradient(ellipse 60% 22% at 82% 92%, rgba(255, 255, 255, .2), transparent 70%),
+                     radial-gradient(ellipse 45% 16% at 12% 70%, rgba(255, 255, 255, .13), transparent 70%),
+                     linear-gradient(165deg, var(--c1), var(--c2)); }
+
+  .app-head { display: flex; gap: 16px; align-items: center; }
+  .app-icon { flex: none; width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); }
+  .app h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; font-weight: 750; }
+  .pitch { margin: 10px 0 0; color: #eef3ff; font-size: 1rem; }
+
+  .shots { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 12px; overflow: hidden;
+           margin: 14px -6px 14px; padding: 4px 6px 0;
+           -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .phone { flex: 0 1 162px; min-width: 0; margin: 0; background: #0e1118; border: 5px solid #0e1118; border-bottom: 0;
+           border-radius: 24px 24px 0 0; overflow: hidden; box-shadow: 0 10px 26px rgba(0, 0, 0, .4); }
+  .phone + .phone { margin-top: 30px; margin-bottom: -30px; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 19px 19px 0 0; background: #e8e8ee; }
+
+  .cta { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 18px;
+         border-radius: 16px; background: #fff; color: var(--ink); font-size: 1.05rem; font-weight: 750; text-decoration: none;
+         box-shadow: 0 6px 18px rgba(0, 0, 0, .28); transition: transform .15s ease, box-shadow .15s ease; }
+  .cta svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 0, 0, .35); }
+  .cta:active { transform: translateY(0); }
+  .cta:focus-visible { outline-color: var(--focus); outline-offset: 3px; }
+  .app:has(.cta:focus-visible) { box-shadow: 0 0 0 3px var(--focus), var(--shadow); }
+
+  footer { max-width: 60em; margin: 22px auto 0; padding: 0 20px 24px; text-align: center; color: var(--muted); font-size: .82rem; }
+  footer p { margin: 4px 0; }
+  footer a { color: inherit; text-underline-offset: 2px; }
+
+  /* desktop: whole page on one screen; the screenshot strip gives up height first */
+  @media (min-width: 960px) {
+    .app { padding: 18px 20px; }
+    .shots { height: clamp(110px, calc(100vh - 528px), 214px); margin: 12px -6px; }
+    footer { margin-top: 16px; padding-bottom: 14px; }
+    footer p { display: inline; }
+    footer p + p::before { content: " · "; }
+  }
+
+  /* ---------- motion (only when allowed) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .badge { animation: glow 5s ease-in-out infinite; }
+    @keyframes glow { 0%, 100% { filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .5)); }
+                      50% { filter: drop-shadow(0 8px 26px rgba(0, 0, 0, .5)) drop-shadow(0 0 16px rgba(255, 150, 40, .45)); } }
+    .app { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+    .app:nth-child(2) { animation-delay: .08s; }
+    .app:nth-child(3) { animation-delay: .16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } .cta:hover { transform: none; } }
+  @media (max-width: 360px) { .hero h1 { font-size: 1.6rem; } .app { padding: 18px; } .cta { font-size: .95rem; padding: 14px 10px; gap: 8px; } }
 </style>
+<noscript><style>.shots { display: none; }</style></noscript>
 </head>
 <body>
-<h1>BobiForge</h1>
-<p>Small games and apps for Android by Robert Matuszewski.</p>
-<h2>Alchemy Lab: Color Sort Puzzle</h2>
-<p><a href="https://play.google.com/store/apps/details?id=com.bobiforge.bobiforge_alchemy_lab">Google Play</a>
- · <a href="/privacy-policies/alchemy-lab/">Privacy policy</a></p>
-<p>Contact: <a href="mailto:bobiforge@gmail.com">bobiforge@gmail.com</a></p>
+<header class="hero">
+  <nav class="lang" aria-label="Language / Język">
+    <a href="?lang=en" data-lang="en" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
+    <a href="?lang=pl" data-lang="pl" lang="pl" hreflang="pl" aria-label="Polski">PL</a>
+  </nav>
+  <img class="badge" src="img/bobiforge.webp" width="76" height="77" alt="BobiForge" data-alt-en="BobiForge logo" data-alt-pl="Logo BobiForge">
+  <h1>BobiForge</h1>
+  <p class="tagline" data-en="Free Android apps, forged with care." data-pl="Darmowe aplikacje na Androida, wykute z pasją.">Free Android apps, forged with care.</p>
+  <p class="hint" data-en="Tap an app to open it on Google Play." data-pl="Dotknij aplikacji, aby otworzyć ją w Google Play.">Tap an app to open it on Google Play.</p>
+</header>
+
+<main>
+  <ul class="apps">
+    <li class="app pomodoro">
+      <div class="app-head">
+        <img class="app-icon" src="icons/pomodoro.png" width="68" height="68" alt="">
+        <h2>Pomodoro Timer: Focus &amp; Study</h2>
+      </div>
+      <p class="pitch" data-en="25 minutes of focus, then a break. Stats and achievements keep you going."
+         data-pl="25 minut skupienia, potem przerwa. Statystyki i osiągnięcia dodają motywacji.">25 minutes of focus, then a break. Stats and achievements keep you going.</p>
+      <div class="shots">
+        <figure class="phone"><img data-img="pomodoro-timer" width="420" height="640" alt=""
+          data-alt-en="Pomodoro Timer screen with a focus countdown" data-alt-pl="Ekran Pomodoro Timer z odliczaniem czasu skupienia"></figure>
+        <figure class="phone"><img data-img="pomodoro-stats" width="420" height="640" alt=""
+          data-alt-en="Statistics screen with weekly focus time" data-alt-pl="Ekran statystyk z tygodniowym czasem skupienia"></figure>
+      </div>
+      <a class="cta" data-package="com.bobiforge.bobiforge_pomodoro"
+         href="https://play.google.com/store/apps/details?id=com.bobiforge.bobiforge_pomodoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6L19.6 12z"/></svg><span data-en="Get it on Google Play" data-pl="Pobierz z Google Play">Get it on Google Play</span></a>
+    </li>
+
+    <li class="app planit">
+      <div class="app-head">
+        <img class="app-icon" src="icons/planit.png" width="68" height="68" alt="">
+        <h2>PlanIt: To-Do List &amp; Planner</h2>
+      </div>
+      <p class="pitch" data-en="Tasks, calendar and a weekly plan in one calm place."
+         data-pl="Zadania, kalendarz i plan tygodnia w jednym, spokojnym miejscu.">Tasks, calendar and a weekly plan in one calm place.</p>
+      <div class="shots">
+        <figure class="phone"><img data-img="planit-today" width="420" height="640" alt=""
+          data-alt-en="PlanIt Today screen with a task list" data-alt-pl="Ekran Dziś w PlanIt z listą zadań"></figure>
+        <figure class="phone"><img data-img="planit-calendar" width="420" height="640" alt=""
+          data-alt-en="PlanIt calendar with tasks for the selected day" data-alt-pl="Kalendarz w PlanIt z zadaniami na wybrany dzień"></figure>
+      </div>
+      <a class="cta" data-package="com.bobiforge.bobiforge_planit"
+         href="https://play.google.com/store/apps/details?id=com.bobiforge.bobiforge_planit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6L19.6 12z"/></svg><span data-en="Get it on Google Play" data-pl="Pobierz z Google Play">Get it on Google Play</span></a>
+    </li>
+
+    <li class="app alchemy">
+      <div class="app-head">
+        <img class="app-icon" src="icons/alchemy-lab.png" width="68" height="68" alt="">
+        <h2>Alchemy Lab: Color Sort Puzzle</h2>
+      </div>
+      <p class="pitch" data-en="Pour, sort, solve. A new level every day."
+         data-pl="Przelewaj, sortuj, rozwiązuj. Nowy poziom każdego dnia.">Pour, sort, solve. A new level every day.</p>
+      <div class="shots">
+        <figure class="phone"><img data-img="alchemy-play" width="420" height="640" alt=""
+          data-alt-en="Alchemy Lab level with colourful flasks to sort" data-alt-pl="Poziom w Alchemy Lab z kolorowymi fiolkami do posortowania"></figure>
+        <figure class="phone"><img data-img="alchemy-seal" width="420" height="640" alt=""
+          data-alt-en="Alchemy Lab flasks sealed with corks" data-alt-pl="Alchemy Lab: fiolki zakorkowane po posortowaniu"></figure>
+      </div>
+      <a class="cta" data-package="com.bobiforge.bobiforge_alchemy_lab"
+         href="https://play.google.com/store/apps/details?id=com.bobiforge.bobiforge_alchemy_lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6L19.6 12z"/></svg><span data-en="Get it on Google Play" data-pl="Pobierz z Google Play">Get it on Google Play</span></a>
+    </li>
+  </ul>
+</main>
+
+<footer>
+  <p>&copy; BobiForge · <a href="mailto:bobiforge@gmail.com">bobiforge@gmail.com</a></p>
+  <p><span data-en="Privacy:" data-pl="Prywatność:">Privacy:</span>
+    <a href="/privacy-policies/bobiforge-pomodoro/">Pomodoro</a> ·
+    <a href="/privacy-policies/planit/">PlanIt</a> ·
+    <a href="/privacy-policies/alchemy-lab/">Alchemy Lab</a></p>
+  <p data-en="Google Play is a trademark of Google LLC." data-pl="Google Play jest znakiem towarowym Google LLC.">Google Play is a trademark of Google LLC.</p>
+</footer>
+
+<script>
+  // ?lang=en|pl picks the language, otherwise the browser language decides.
+  // ?src=youtube|instagram|tiktok tags the Play install with where the visitor came from.
+  const SOURCES = ["youtube", "instagram", "tiktok"];
+  const LANGS = ["en", "pl"];
+  const params = new URLSearchParams(location.search);
+  const src = SOURCES.includes(params.get("src")) ? params.get("src") : null;
+
+  function detectLang() {
+    const q = (params.get("lang") || "").toLowerCase();
+    if (LANGS.includes(q)) return q;
+    return (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+  }
+
+  // Same page URL with lang switched; keeps src (and anything else) as it was.
+  function urlFor(lang) {
+    const p = new URLSearchParams(location.search);
+    p.set("lang", lang);
+    return location.pathname + "?" + p.toString() + location.hash;
+  }
+
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-" + lang + "]").forEach((el) => {
+      if (el.dataset.attr) el.setAttribute(el.dataset.attr, el.dataset[lang]);
+      else el.textContent = el.dataset[lang];
+    });
+    document.querySelectorAll("[data-alt-" + lang + "]").forEach((el) => { el.alt = el.dataset[lang === "pl" ? "altPl" : "altEn"]; });
+    document.querySelectorAll("img[data-img]").forEach((img) => { img.src = "img/" + img.dataset.img + "-" + lang + ".webp"; });
+    document.querySelectorAll(".lang a").forEach((a) => {
+      a.setAttribute("aria-current", a.dataset.lang === lang ? "true" : "false");
+      a.href = urlFor(a.dataset.lang);
+    });
+    document.querySelectorAll("a[data-package]").forEach((a) => {
+      const url = new URL(a.href);
+      url.searchParams.set("hl", lang);
+      if (src) url.searchParams.set("referrer", "utm_source=" + src + "&utm_medium=profile&utm_campaign=links_page");
+      a.href = url.toString();
+    });
+    const t = document.querySelector('meta[property="og:title"]');
+    if (t) t.content = document.title;
+    const d = document.querySelector('meta[property="og:description"]');
+    if (d) d.content = document.querySelector('meta[name="description"]').content;
+  }
+
+  document.querySelectorAll(".lang a").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      apply(a.dataset.lang);
+      try { history.replaceState(null, "", urlFor(a.dataset.lang)); } catch (err) { /* file:// or sandboxed */ }
+    });
+  });
+  apply(detectLang());
+</script>
 </body>
 </html>

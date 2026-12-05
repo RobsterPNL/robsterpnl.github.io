@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobiForge</title>
+<link rel="canonical" href="https://robsterpnl.github.io/?lang=en">
+<script>
+  // /en/ is a path-only alias of ?lang=en: some apps and terminals drop query strings.
+  const p = new URLSearchParams(location.search);
+  p.set("lang", "en");
+  location.replace("../?" + p.toString());
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../?lang=en"></noscript>
+</head>
+<body><a href="../?lang=en">BobiForge</a></body>
+</html>

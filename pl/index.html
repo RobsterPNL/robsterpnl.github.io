@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobiForge</title>
+<link rel="canonical" href="https://robsterpnl.github.io/?lang=pl">
+<script>
+  // /pl/ is a path-only alias of ?lang=pl: some apps and terminals drop query strings.
+  const p = new URLSearchParams(location.search);
+  p.set("lang", "pl");
+  location.replace("../?" + p.toString());
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../?lang=pl"></noscript>
+</head>
+<body><a href="../?lang=pl">BobiForge</a></body>
+</html>
